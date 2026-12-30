@@ -1,1 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tanveer Alam, Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,800&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#f5f7fb; --card:#fff; --ink:#111a33; --soft:#515b78; --accent:#2443c9; --line:#d8deee; --hero:#1b2f8f; color-scheme:light; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#0e1326; --card:#171e38; --ink:#edf0fb; --soft:#abb3d1; --accent:#9db0ff; --line:#2b345a; --hero:#1a276b; color-scheme:dark; } }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html { scroll-behavior:smooth; }
+  body { background:var(--bg); color:var(--ink); font:1.05rem/1.6 "Bricolage Grotesque", system-ui, sans-serif; }
+  .wrap { max-width:66rem; margin:auto; padding:0 1.25rem; }
+  a { color:var(--accent); }
+  nav { display:flex; flex-wrap:wrap; justify-content:space-between; gap:1rem; padding:1.25rem 0; }
+  nav div { display:flex; flex-wrap:wrap; gap:1.5rem; }
+  nav a { color:var(--ink); text-decoration:none; }
+  nav a:hover { color:var(--accent); text-decoration:underline; }
+  header { padding:clamp(3rem,10vw,6rem) clamp(1.5rem,6vw,4rem); border-radius:1rem; color:#fff; background-color:var(--hero);
+    background-image:linear-gradient(#ffffff17 1px,transparent 1px),linear-gradient(90deg,#ffffff17 1px,transparent 1px); background-size:2.5rem 2.5rem; }
+  h1 { font-size:clamp(2.8rem,9vw,5.5rem); line-height:1.05; letter-spacing:-.03em; }
+  h1 br { display:none; }
+  header p { max-width:32rem; margin-top:1rem; font-size:1.25rem; }
+  section { padding:4rem 0 0; }
+  h2 { font-size:2rem; margin-bottom:1.25rem; }
+  #work { display:grid; grid-template-columns:repeat(auto-fit,minmax(16rem,1fr)); gap:1.25rem; }
+  #work h2 { grid-column:1/-1; margin:0; }
+  .project { display:flex; flex-direction:column; gap:.75rem; padding:1.5rem; background:var(--card); border:1px solid var(--line); border-top:6px solid var(--accent); border-radius:.5rem; }
+  .project a { margin-top:auto; font-weight:800; }
+  .project p, footer, .skills span { color:var(--soft); }
+  .about p { max-width:40rem; font-size:1.25rem; }
+  .skills { list-style:none; display:grid; grid-template-columns:repeat(auto-fit,minmax(17rem,1fr)); column-gap:2rem; }
+  .skills li { padding:1rem 0; border-bottom:1px solid var(--line); }
+  .skills strong { display:block; font-size:1.3rem; }
+  #contact a { font-size:clamp(1.1rem,4vw,1.6rem); overflow-wrap:anywhere; }
+  footer { margin-top:4rem; padding:1.5rem 0; border-top:1px solid var(--line); font-size:.9rem; }
+  dialog { margin:auto; width:min(30rem,92vw); padding:1.5rem; background:var(--card); color:var(--ink); border:1px solid var(--line); border-radius:.75rem; }
+  dialog::backdrop { background:#0009; }
+  dialog > * { margin-bottom:1rem; }
+  dialog li { margin-left:1.2rem; }
+  input, select, button { font:inherit; padding:.4rem .7rem; margin:.2rem 0; }
+  button { background:var(--accent); color:var(--card); border:0; border-radius:.3rem; cursor:pointer; }
+  table { width:100%; border-collapse:collapse; text-align:left; }
+  td, th { border-bottom:1px solid var(--line); padding:.3rem; }
+  .about ul { margin:1rem 0 0 1.2rem; }
+  .about li { margin-bottom:.4rem; }
+  body { background:linear-gradient(180deg,var(--top),var(--bg) 34rem) no-repeat var(--bg); }
+  header { background:linear-gradient(135deg,#0f1a3d,#1f3a8a); box-shadow:0 1rem 2.5rem #0f1a3d33; }
+  :root { --top:#dfe6f3; }
+  @media (prefers-color-scheme: dark) { :root { --top:#16203f; } }
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#fff3b0; --top:#fff3b0; --card:#fff; --ink:#17123a; --soft:#3d376b; --accent:#6a1fc2; --line:#17123a; color-scheme:light; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#17123a; --top:#17123a; --card:#251d57; --ink:#fff8d6; --soft:#d8d2f5; --accent:#5ee7df; --line:#5ee7df; color-scheme:dark; } }
+  body { background:radial-gradient(#6a1fc233 2px,transparent 2.5px) 0 0/18px 18px var(--bg); }
+  h1, h2, h3 { font-family:Bangers, Impact, sans-serif; font-weight:400; letter-spacing:.04em; }
+  header { background:linear-gradient(120deg,#0f766e,#6a1fc2); border:4px solid #17123a; border-radius:0; box-shadow:10px 10px 0 #17123a; }
+  h1 { text-shadow:4px 4px 0 #17123a; }
+  .project, .about, .skills li, #internship, #contact { background:var(--card); border:3px solid var(--line); border-radius:0; box-shadow:6px 6px 0 var(--line); }
+  .about, #internship, #contact { margin-top:3rem; padding:1.5rem; }
+  .skills { gap:1rem; }
+  .skills li { padding:1rem; }
+  .project, .skills li { transition:transform .2s; }
+  dialog { border:4px solid var(--line); border-radius:0; }
+  @keyframes pop { from { transform:scale(.8); opacity:0; } }
+  @media (prefers-reduced-motion: no-preference) {
+    header, dialog[open] { animation:pop .5s cubic-bezier(.2,1.6,.4,1); }
+    .project:hover, .skills li:hover { transform:rotate(-1.5deg) scale(1.03); }
+  }
+</style>
+<style>
+  h1 .w { display:inline-block; white-space:nowrap; }
+  h1 .w span { display:inline-block; }
+  @keyframes slam { 0% { opacity:0; transform:translateY(-8rem) scale(3) rotate(-25deg); } 70% { opacity:1; transform:scale(.85) rotate(5deg); } 100% { opacity:1; transform:none; } }
+  @keyframes zap { 0%,88%,100% { color:#fff; text-shadow:4px 4px 0 #17123a; } 92% { color:#ffe600; text-shadow:-5px 0 #ff2d8a, 5px 0 #00f0ff, 0 0 2rem #ffe600; } }
+  @media (prefers-reduced-motion: no-preference) {
+    h1 { animation:none; }
+    h1 .w span { animation:slam .7s cubic-bezier(.2,1.4,.4,1) both, zap 3s ease-in-out infinite;
+      animation-delay:calc(var(--i) * .12s), calc(1.8s + var(--i) * .08s); }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <strong>Tanveer Alam</strong>
+    <div><a href="#work">Work</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#internship">Internship</a><a href="#contact">Contact</a></div>
+  </nav>
 
+  <header>
+    <h1 aria-label="Tanveer Alam"><span class="w"><span style="--i:0">T</span><span style="--i:1">a</span><span style="--i:2">n</span><span style="--i:3">v</span><span style="--i:4">e</span><span style="--i:5">e</span><span style="--i:6">r</span></span> <span class="w"><span style="--i:7">A</span><span style="--i:8">l</span><span style="--i:9">a</span><span style="--i:10">m</span></span></h1>
+    <p>Artificial Intelligence and Data Science student, building with data and the web.</p>
+  </header>
+
+  <section id="work">
+    <h2>Projects</h2>
+    <article class="project">
+      <h3>Sales dashboard</h3>
+      <div>
+        <p>A Power BI dashboard concept that tracks sales by month, region and product.</p>
+        <p>Planned with SQL for data extraction and Python for cleaning.</p>
+      </div>
+      <a href="#" data-open="sales">View sales dashboard</a>
+    </article>
+    <article class="project">
+      <h3>Expense tracker</h3>
+      <p>A Python and SQL concept that saves daily expenses in an SQL database and shows monthly totals.</p>
+      <a href="#" data-open="expense">View expense tracker</a>
+    </article>
+    <article class="project">
+      <h3>Portfolio website</h3>
+      <p>A responsive website built with HTML, CSS and JavaScript.</p>
+      <a href="#" data-open="site">View portfolio website</a>
+    </article>
+  </section>
+
+  <section id="about" class="about">
+    <h2>About me</h2>
+    <p>Hi, I’m Tanveer Alam. I like data because it helps turn questions into clear answers.</p>
+    <ul>
+      <li><strong>Education:</strong> Artificial Intelligence and Data Science, IES College of Technology, Bhopal (RGPV)</li>
+      <li><strong>Interests:</strong> Data analysis, machine learning, data science and web development</li>
+      <li><strong>Tools:</strong> Python, SQL, Power BI, HTML, CSS and JavaScript</li>
+      <li><strong>Work:</strong> Project concepts in dashboards, expense tracking and web design</li>
+      <li><strong>Goal:</strong> To grow as a Data Analyst through an internship and real projects</li>
+    </ul>
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <ul class="skills">
+      <li><strong>HTML</strong><span>Structure for web pages</span></li>
+      <li><strong>CSS</strong><span>Responsive layouts and styling</span></li>
+      <li><strong>JavaScript</strong><span>Interactive features</span></li>
+      <li><strong>Python</strong><span>Scripting and data analysis</span></li>
+      <li><strong>SQL</strong><span>Database queries and reporting</span></li>
+      <li><strong>Power BI</strong><span>Dashboards and data visualisation</span></li>
+    </ul>
+  </section>
+
+  <section id="internship">
+    <h2>Internship</h2>
+    <p><strong>Data Analyst internship offer</strong>, Oasis</p>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <p>Email me at <a href="mailto:tanveeralam114598@gmail.com">tanveeralam114598@gmail.com</a></p>
+  </section>
+
+  <footer>© 2026 Tanveer Alam</footer>
+</div>
+<dialog id="sales">
+  <h3>Sales dashboard demo</h3>
+  <p>Web demo with sample data.</p>
+  <label>Region <select id="region"><option>North</option><option>South</option></select></label>
+  <table id="table"></table>
+  <form method="dialog"><button>Close</button></form>
+</dialog>
+<dialog id="expense">
+  <h3>Expense tracker demo</h3>
+  <p>Web demo in JavaScript. Entries are cleared when the page reloads.</p>
+  <form id="add">
+    <input id="item" placeholder="Item" required>
+    <input id="amount" type="number" min="1" placeholder="Amount (₹)" required>
+    <button>Add expense</button>
+  </form>
+  <ul id="list"></ul>
+  <p><strong id="total">Total: ₹0</strong></p>
+  <form method="dialog"><button>Close</button></form>
+</dialog>
+<dialog id="site">
+  <h3>Portfolio website</h3>
+  <p>The site you are viewing now.</p>
+  <ul><li>Layout that fits phones and laptops</li><li>Light and dark mode</li><li>Project demos that open in popups</li></ul>
+  <form method="dialog"><button>Close</button></form>
+</dialog>
+<script>
+  const $ = id => document.getElementById(id);
+  document.querySelectorAll('[data-open]').forEach(a => a.onclick = e => { e.preventDefault(); $(a.dataset.open).showModal(); });
+  const sales = { North: { Laptop: 24, Mouse: 80, Keyboard: 45 }, South: { Laptop: 18, Mouse: 95, Keyboard: 38 } };
+  function show() {
+    const rows = Object.entries(sales[$('region').value]);
+    const sum = rows.reduce((t, r) => t + r[1], 0);
+    $('table').innerHTML = '<tr><th>Product</th><th>Units</th></tr>' + rows.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('') + `<tr><th>Total</th><th>${sum}</th></tr>`;
+  }
+  $('region').onchange = show; show();
+  let total = 0;
+  $('add').onsubmit = e => {
+    e.preventDefault();
+    const li = document.createElement('li');
+    li.textContent = `${$('item').value}: ₹${$('amount').value}`;
+    $('list').append(li);
+    total += Number($('amount').value);
+    $('total').textContent = `Total: ₹${total}`;
+    e.target.reset();
+  };
+</script>
+</body>
+</html>
